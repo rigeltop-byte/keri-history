@@ -201,7 +201,11 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .sheet-bd figure { margin: 34px auto; max-width: 760px; }
 .sheet-bd figure img { width: 100%; border-radius: 10px; }
 .sheet-bd figcaption { margin-top: 10px; font-size: 14px; color: var(--ink-3); text-align: center; }
-.sheet-bd h3 { margin: 1.6em 0 .7em; padding-left: 14px; border-left: 4px solid var(--orange); font-size: 21px; font-weight: 800; letter-spacing: -.04em; line-height: 1.4; color: var(--navy-900); }
+/* 본문 제목 위계 (전기연 2026-12-03): 중제목 h3 = 주황색 바, 소제목 h4 = 굵은 글씨 */
+.sheet-bd h3 { margin: 1.8em 0 .9em; padding-left: 14px; border-left: 5px solid var(--orange); font-size: 24px; font-weight: 800; letter-spacing: -.045em; line-height: 1.35; color: var(--navy-900); }
+.sheet-bd h4 { margin: 2em 0 .7em; font-size: 20px; font-weight: 800; letter-spacing: -.04em; line-height: 1.45; color: var(--navy-900); }
+.sheet-bd > :first-child { margin-top: 0; }
+.sheet-bd h3 + h4 { margin-top: 1.2em; }
 .sheet-bd blockquote { margin: 1.4em 0; padding: 22px 28px; border-radius: 14px; background: #f4f7fb; font-size: 17px; line-height: 1.8; color: var(--navy-900); }
 .sheet-bd blockquote p { margin: 0; text-indent: 0; text-align: left; }
 .sheet-bd blockquote cite { display: block; margin-top: 10px; font-style: normal; font-size: 14px; color: var(--ink-3); }
@@ -330,6 +334,8 @@ button { font: inherit; color: inherit; cursor: pointer; }
   .sheet-hd { height: 280px; padding: 0 22px 30px; }
   .sheet-x { width: 46px; height: 46px; top: 12px; right: 12px; }
   .sheet-bd { padding: 44px 22px 10px; font-size: 16px; }
+  .sheet-bd h3 { font-size: 20px; padding-left: 11px; border-left-width: 4px; }
+  .sheet-bd h4 { font-size: 17.5px; }
   .sheet-bd p { text-align: left; }
   .sheet-nav { margin: 10px 22px 30px; } .sheet-nav strong { font-size: 14px; }
   .books { grid-template-columns: 1fr 1fr; gap: 14px; }

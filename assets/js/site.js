@@ -76,7 +76,7 @@
     // 오픈된 키워드만 사진·제목·검색 대상. 나머지는 번호 + "오픈 예정" (전기연 요청 2026-11-03)
     function render(q) {
       var list = K.filter(function (k) {
-        return !q || pad(k.no) === q || (k.open && (k.title + " " + k.body.filter(function (b) { return typeof b === "string"; }).join(" ")).toLowerCase().indexOf(q.toLowerCase()) > -1);
+        return !q || pad(k.no) === q || (k.open && (k.title + " " + k.body.map(function (b) { return typeof b === "string" ? b : (b.h || b.s || ""); }).join(" ")).toLowerCase().indexOf(q.toLowerCase()) > -1);
       });
       $("#kw-count").innerHTML = q ? "<b>" + list.length + "</b>개 키워드" : "<b>" + OPEN + "</b>개 오픈 · 전체 " + K.length + "개 키워드";
       grid.innerHTML = list.map(function (k) {
@@ -88,6 +88,16 @@
       $("#kw-empty").hidden = list.length > 0;
     }
     render("");
+    // 공개 단계 표시: 10개 단위로, 오픈된 차수는 파란색 + "오픈" (자료의 open 값에 맞춰 자동)
+    var phases = $("#kw-phases");
+    if (phases) {
+      var ph = [];
+      for (var i = 0; i * 10 < K.length; i++) {
+        var on = OPEN > i * 10, all = OPEN >= (i + 1) * 10;   // 한 차수의 일부만 열렸으면 "일부 오픈"
+        ph.push("<li" + (on ? ' class="on"' : "") + ">" + (i + 1) + "차 " + pad(i * 10 + 1) + "~" + pad((i + 1) * 10) + (all ? " 오픈" : on ? " 일부 오픈" : " 오픈 예정") + "</li>");
+      }
+      phases.innerHTML = ph.join("");
+    }
     $("#kw-q").addEventListener("input", function (e) { render(e.target.value.trim()); });
     grid.addEventListener("click", function (e) { var b = e.target.closest(".kw-tile"); if (b) open(+b.dataset.no); });
 
@@ -114,7 +124,8 @@
       $(".photo-cap", modal).textContent = k.caption ? "사진 · " + k.caption : "";
       $(".sheet-bd", modal).innerHTML = k.body.map(function (b) {
         if (typeof b === "string") return split(b).map(function (t) { return "<p>" + esc(t) + "</p>"; }).join("");
-        if (b.h) return "<h3>" + esc(b.h) + "</h3>";
+        if (b.h) return "<h3>" + esc(b.h) + "</h3>";   // 중제목 (주황색 바)
+        if (b.s) return "<h4>" + esc(b.s) + "</h4>";   // 소제목 (전기연 2026-12-03 원고부터)
         if (b.q) return "<blockquote><p>“" + esc(b.q) + "”</p><cite>" + esc(b.by) + "</cite></blockquote>";
         return '<figure><img src="' + esc(b.img) + '" alt="' + esc(b.cap) + '" loading="lazy"><figcaption>' + esc(b.cap) + "</figcaption></figure>";
       }).join("");
